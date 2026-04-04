@@ -199,7 +199,104 @@ const MedicationDatabase = {
                     onset: '8-12 weeks'
                 }
             ]
+        },
+
+        antiAmyloid: {
+            name: 'Anti-Amyloid Monoclonal Antibodies',
+            description: 'Targets amyloid-beta pathology in the brain',
+            indications: 'Early symptomatic cognitive decline with amyloid pathology',
+            medications: [
+                {
+                    name: 'Lecanemab',
+                    brand: 'Leqembi',
+                    dosage: '10 mg/kg IV infusion every 2 weeks (dose escalation protocol)',
+                    indication: 'Mild cognitive impairment or mild dementia stage (early symptomatic Alzheimer\'s disease) with confirmed amyloid pathology',
+                    benefits: 'Slows cognitive decline by ~27% over 18 months in mild stage',
+                    sideEffects: 'AMYLOID-RELATED IMAGING ABNORMALITIES (ARIA): microhemorrhages, brain microinfarcts, amyloid-related transient symptoms',
+                    contraindications: 'APOE4/APOE4 genotype (higher ARIA risk), MRI findings of microhemorrhages, clinical stroke history, anticoagulation use',
+                    notes: 'FDA approved 2023. Requires baseline amyloid PET or CSF biomarker confirmation',
+                    evidence: 'Strong evidence (Phase 3 trial data)',
+                    onset: '4-6 months for clinical effect',
+                    inclusionCriteria: [
+                        'Age 50-90 years',
+                        'Mild cognitive impairment (MCI) or mild dementia (MMSE 24-30)',
+                        'Confirmed amyloid-beta pathology (PET scan or CSF biomarker)',
+                        'MRI without significant cerebral microhemorrhages',
+                        'Not on anticoagulation therapy',
+                        'Able to commit to biweekly infusions for 18 months'
+                    ],
+                    exclusionCriteria: [
+                        'APOE4 homozygous genotype (relative contraindication)',
+                        'History of stroke or TIA',
+                        'Current anticoagulation or antiplatelet therapy',
+                        'More than 4 microhemorrhages on baseline MRI',
+                        'Any macrohemorrhage on MRI',
+                        'Cortical superficial siderosis',
+                        'Moderate to severe cognitive decline (MMSE <24)',
+                        'Significant vascular disease',
+                        'Recent head trauma or brain surgery'
+                    ]
+                },
+                {
+                    name: 'Aducanumab',
+                    brand: 'Aduhelm',
+                    dosage: '3-10 mg/kg IV infusion monthly',
+                    indication: 'Early symptomatic cognitive decline with amyloid pathology',
+                    benefits: 'Unclear efficacy - controversial; may slow decline in early stages',
+                    sideEffects: 'ARIA (microhemorrhages, brain microinfarcts), headache, infusion reactions',
+                    contraindications: 'APOE4 homozygosity, microhemorrhages, anticoagulation',
+                    notes: 'FDA approval controversial. Medicare coverage limited. Use with caution.',
+                    evidence: 'Weak evidence (mixed trial results)',
+                    onset: '6-12 months',
+                    inclusionCriteria: [
+                        'Age 50+ years',
+                        'Mild cognitive impairment or mild dementia',
+                        'Confirmed amyloid pathology',
+                        'MRI without significant microhemorrhages',
+                        'Willing to accept uncertain efficacy'
+                    ],
+                    exclusionCriteria: [
+                        'APOE4/APOE4 genotype',
+                        'Anticoagulation therapy',
+                        'Significant microhemorrhages or macrohemorrhages',
+                        'Moderate-severe dementia'
+                    ]
+                },
+                {
+                    name: 'Donanemab',
+                    brand: 'Kisunla',
+                    dosage: '700 mg IV infusion at weeks 0 and 4, then monthly (dose adjustment based on amyloid levels)',
+                    indication: 'Mild cognitive impairment or mild dementia with amyloid pathology',
+                    benefits: '35% slowing of cognitive decline in early stages (preliminary data)',
+                    sideEffects: 'ARIA (microhemorrhages, brain microinfarcts), amyloid-related transient symptoms',
+                    contraindications: 'APOE4 homozygosity (relative), MRI findings of microhemorrhages',
+                    notes: 'FDA approved 2024. More selective for certain amyloid conformers. May have better safety profile than lecanemab.',
+                    evidence: 'Strong evidence (Phase 3 trial data - ongoing)',
+                    onset: '2-4 months',
+                    inclusionCriteria: [
+                        'Age 50+ years',
+                        'Mild cognitive impairment (MCI) or mild dementia (MMSE 20-30)',
+                        'Confirmed amyloid-beta pathology (PET or CSF)',
+                        'MRI without significant microhemorrhages (0-4 microhemorrhages acceptable)',
+                        'Not on anticoagulation',
+                        'Able to commit to regular infusions',
+                        'Normal renal function'
+                    ],
+                    exclusionCriteria: [
+                        'APOE4 homozygous genotype (relative contraindication)',
+                        'History of stroke or TIA',
+                        'Anticoagulation or dual antiplatelet therapy',
+                        '>4 cerebral microhemorrhages',
+                        'Any macrohemorrhage',
+                        'Cortical superficial siderosis',
+                        'Moderate or severe dementia',
+                        'Significant cerebrovascular disease',
+                        'eGFR <30 mL/min/1.73m2 (severe renal impairment)'
+                    ]
+                }
+            ]
         }
+    },
     },
 
     generateRegimen: function(testScore, maxScore, severity) {
@@ -208,7 +305,8 @@ const MedicationDatabase = {
             recommendations: [],
             lifestyle: [],
             followUp: null,
-            disclaimer: this.disclaimer
+            disclaimer: this.disclaimer,
+            amyloidNote: null
         };
 
         if (severity === 'Normal' || severity === 'No Impairment') {
@@ -246,6 +344,15 @@ const MedicationDatabase = {
                     ]
                 },
                 {
+                    category: 'Anti-Amyloid Therapy (If Eligible)',
+                    description: 'For early symptomatic cognitive decline with confirmed amyloid pathology',
+                    priority: 'HIGH',
+                    suggested: [
+                        this.categories.antiAmyloid.medications[2], // Donanemab (newest, better safety profile)
+                        this.categories.antiAmyloid.medications[0]  // Lecanemab (FDA approved 2023)
+                    ]
+                },
+                {
                     category: 'Adjunct Therapy',
                     description: 'Supportive therapies to enhance outcomes',
                     priority: 'MEDIUM',
@@ -266,6 +373,7 @@ const MedicationDatabase = {
                     ]
                 }
             ];
+            regimen.amyloidNote = 'Anti-amyloid monoclonal antibodies (lecanemab, donanemab) are recommended for patients with CONFIRMED AMYLOID PATHOLOGY on PET imaging or CSF biomarkers. Genetic testing (APOE4) and MRI screening for microhemorrhages are REQUIRED before starting these therapies due to risk of ARIA (amyloid-related imaging abnormalities).';
             regimen.lifestyle = [
                 'Prescription cognitive training programs',
                 'Regular aerobic exercise (150+ min/week)',
@@ -274,9 +382,10 @@ const MedicationDatabase = {
                 'Sleep optimization and management',
                 'Vascular risk factor control (BP, cholesterol, diabetes)',
                 'Social engagement and meaningful activities',
-                'Reduce alcohol consumption'
+                'Reduce alcohol consumption',
+                'Consider amyloid biomarker testing (PET or CSF) - REQUIRED for anti-amyloid therapy'
             ];
-            regimen.followUp = 'Cognitive assessment every 6 months; Medication review at 4-6 weeks';
+            regimen.followUp = 'Cognitive assessment every 6 months; Medication review at 4-6 weeks; Amyloid imaging evaluation for anti-amyloid therapy eligibility';
         }
         else {
             // Moderate to Severe
@@ -318,6 +427,7 @@ const MedicationDatabase = {
                     ]
                 }
             ];
+            regimen.amyloidNote = 'Anti-amyloid monoclonal antibodies are NOT recommended for moderate-severe cognitive decline. These therapies are intended for early symptomatic stages (MCI or mild dementia) only. Focus on symptomatic treatment and quality of life.';
             regimen.lifestyle = [
                 'Caregiver support and education',
                 'Modified exercise program (tai chi, walking)',
@@ -343,8 +453,9 @@ function formatMedicationRegimen(regimen) {
             <h4 style="color: #856404; margin: 0;">⚠️ MEDICAL DISCLAIMER</h4>
             <p style="color: #856404; margin: var(--spacing-sm) 0 0 0; font-size: var(--font-size-sm);">
                 This information is for educational purposes only. All recommendations must be reviewed and approved by a licensed healthcare provider.
+                <br><strong>Anti-amyloid therapies require confirmed amyloid pathology, genetic testing, and baseline neuroimaging before initiation.</strong>
             </p>
-        </div>
+        </div>`;
 
         <div style="background: var(--gray-light); padding: var(--spacing-lg); border-radius: var(--border-radius); margin-bottom: var(--spacing-lg);">
             <h3 style="color: var(--primary-color); margin-bottom: var(--spacing-md);">Severity Level: ${regimen.severity}</h3>
@@ -353,6 +464,18 @@ function formatMedicationRegimen(regimen) {
             </p>
         </div>
     `;
+
+    // Anti-Amyloid Note
+    if (regimen.amyloidNote) {
+        html += `
+            <div style="background: #f3e5f5; border: 2px solid #7b1fa2; border-radius: var(--border-radius); padding: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                <h3 style="color: #7b1fa2; margin-top: 0;">🔬 Anti-Amyloid Therapies - Important Requirements</h3>
+                <p style="color: #4a148c; font-size: 15px; line-height: 1.8; margin: 0;">
+                    ${regimen.amyloidNote}
+                </p>
+            </div>
+        `;
+    }
 
     // Medication Recommendations
     if (regimen.recommendations && regimen.recommendations.length > 0) {
@@ -380,6 +503,24 @@ function formatMedicationRegimen(regimen) {
                                 ${med.contraindications ? `<div style="color: #ffc107;"><strong>Contraindications:</strong> ${med.contraindications}</div>` : ''}
                                 ${med.notes ? `<div style="background: #e8f4f8; padding: var(--spacing-sm); border-radius: 4px; color: var(--primary-color);"><strong>Notes:</strong> ${med.notes}</div>` : ''}
                                 ${med.evidence ? `<div><strong>Evidence:</strong> ${med.evidence}</div>` : ''}
+
+                                ${med.inclusionCriteria ? `
+                                    <div style="background: #e8f5e9; padding: var(--spacing-sm); border-radius: 4px; margin-top: var(--spacing-sm);">
+                                        <strong style="color: #1b5e20;">✓ Inclusion Criteria:</strong>
+                                        <ul style="margin: 5px 0 0 20px; color: #1b5e20;">
+                                            ${med.inclusionCriteria.map(c => `<li style="font-size: 13px;">${c}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                ` : ''}
+
+                                ${med.exclusionCriteria ? `
+                                    <div style="background: #ffebee; padding: var(--spacing-sm); border-radius: 4px; margin-top: var(--spacing-sm);">
+                                        <strong style="color: #b71c1c;">✗ Exclusion Criteria:</strong>
+                                        <ul style="margin: 5px 0 0 20px; color: #b71c1c;">
+                                            ${med.exclusionCriteria.map(c => `<li style="font-size: 13px;">${c}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                ` : ''}
                             </div>
                         </div>
                     `).join('')}
