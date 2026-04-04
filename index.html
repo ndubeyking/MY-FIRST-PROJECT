@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Assessment Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Cognitive Assessment Platform</h1>
+                <p class="tagline">Easy-to-use health assessment</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn-secondary" id="toggleTheme">🌙 Dark Mode</button>
+                <button class="btn-secondary" id="userMenuBtn">👤 Menu</button>
+            </div>
+        </header>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav" id="mainNav">
+            <button class="nav-btn active" data-screen="home">Home</button>
+            <button class="nav-btn" data-screen="take-test">Take Test</button>
+            <button class="nav-btn" data-screen="results">My Results</button>
+            <button class="nav-btn" data-screen="provider">Provider Portal</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Screen -->
+            <section id="home" class="screen active">
+                <div class="welcome-container">
+                    <h2>Welcome to Cognitive Assessment</h2>
+                    <p class="intro-text">This platform helps monitor cognitive health through simple, easy-to-understand assessments.</p>
+
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <h3>📋 MMSE Test</h3>
+                            <p>Memory and thinking skills (10 minutes)</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>⏱️ Mini-Cog Test</h3>
+                            <p>Quick assessment (3 minutes)</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>🧠 SLUMS Test</h3>
+                            <p>Detailed cognitive evaluation (5 minutes)</p>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary btn-lg" id="startTestBtn">Start Test</button>
+                </div>
+            </section>
+
+            <!-- Take Test Screen -->
+            <section id="take-test" class="screen">
+                <div class="test-container">
+                    <div class="test-selector">
+                        <h2>Choose a Test</h2>
+                        <div class="test-options">
+                            <button class="test-option" data-test="mmse">
+                                <h3>MMSE Test</h3>
+                                <p>30 points</p>
+                                <p class="time">⏱️ 10 min</p>
+                            </button>
+                            <button class="test-option" data-test="minicog">
+                                <h3>Mini-Cog Test</h3>
+                                <p>3 points</p>
+                                <p class="time">⏱️ 3 min</p>
+                            </button>
+                            <button class="test-option" data-test="slums">
+                                <h3>SLUMS Test</h3>
+                                <p>11 points</p>
+                                <p class="time">⏱️ 5 min</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="testContent" style="display: none;"></div>
+                </div>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="results" class="screen">
+                <div class="results-container">
+                    <h2>Your Results</h2>
+                    <div id="resultsList" class="results-list"></div>
+                    <div id="noResults" class="empty-state">
+                        <p>No results yet. <button class="btn-link" id="goToTestBtn">Take a test</button></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Provider Portal -->
+            <section id="provider" class="screen">
+                <div class="provider-container">
+                    <h2>Provider Portal</h2>
+                    <div class="provider-tabs">
+                        <button class="tab-btn active" data-tab="patients">Manage Patients</button>
+                        <button class="tab-btn" data-tab="analytics">Analytics</button>
+                    </div>
+
+                    <div id="patients-tab" class="tab-content active">
+                        <div class="patient-management">
+                            <button class="btn-primary" id="addPatientBtn">+ Add Patient</button>
+                            <div id="patientsList" class="patients-grid"></div>
+                        </div>
+                    </div>
+
+                    <div id="analytics-tab" class="tab-content">
+                        <div class="analytics-view">
+                            <h3>Cognitive Health Trends</h3>
+                            <div id="analyticsChart" class="chart-placeholder">
+                                <p>Chart will display here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modals -->
+        <div id="testModal" class="modal">
+            <div class="modal-content modal-lg">
+                <button class="modal-close">&times;</button>
+                <div id="testModalBody"></div>
+            </div>
+        </div>
+
+        <div id="resultModal" class="modal">
+            <div class="modal-content modal-md">
+                <button class="modal-close">&times;</button>
+                <div id="resultModalBody"></div>
+            </div>
+        </div>
+
+        <div id="userMenu" class="dropdown-menu">
+            <button class="menu-item" id="loginBtn">Login as Provider</button>
+            <button class="menu-item" id="logoutBtn" style="display: none;">Logout</button>
+            <button class="menu-item" id="clearDataBtn">Clear All Data</button>
+            <button class="menu-item" id="exportDataBtn">Export Results</button>
+        </div>
+    </div>
+
+    <script src="tests.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
