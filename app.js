@@ -483,10 +483,11 @@ const App = {
                         <span class="detail-value">${result.interpretation.details}</span>
                     </div>
                 </div>
-                <div style="display: flex; gap: var(--spacing-md); margin-top: var(--spacing-xl);">
-                    <button class="btn-primary" id="shareBtn" style="flex: 1;">📤 Share with Doctor</button>
-                    <button class="btn-secondary" id="viewResultsBtn" style="flex: 1;">📊 View All Results</button>
-                    <button class="btn-secondary" id="newTestBtn" style="flex: 1;">➕ New Test</button>
+                <div style="display: flex; gap: var(--spacing-md); margin-top: var(--spacing-xl); flex-wrap: wrap;">
+                    <button class="btn-primary" id="shareBtn" style="flex: 1; min-width: 140px;">📤 Share with Doctor</button>
+                    <button class="btn-primary" id="medicationBtn" style="flex: 1; min-width: 140px; background: var(--secondary-color);">💊 View Recommendations</button>
+                    <button class="btn-secondary" id="viewResultsBtn" style="flex: 1; min-width: 140px;">📊 All Results</button>
+                    <button class="btn-secondary" id="newTestBtn" style="flex: 1; min-width: 140px;">➕ New Test</button>
                 </div>
             </div>
         `;
@@ -496,6 +497,10 @@ const App = {
 
         document.getElementById('shareBtn')?.addEventListener('click', () => {
             this.shareResult(result);
+        });
+
+        document.getElementById('medicationBtn')?.addEventListener('click', () => {
+            this.showMedicationRegimen(result);
         });
 
         document.getElementById('viewResultsBtn')?.addEventListener('click', () => {
@@ -541,6 +546,131 @@ ${window.location.href}
             element.click();
             document.body.removeChild(element);
         });
+
+        // Show medication regimen option
+        this.showMedicationRegimen(result);
+    },
+
+    showMedicationRegimen(result) {
+        const modal = document.getElementById('resultModal');
+        const body = document.getElementById('resultModalBody');
+
+        const percentScore = (result.score / result.maxScore) * 100;
+        let severity = 'Normal';
+
+        if (result.interpretation.status.includes('Mild')) {
+            severity = 'Mild Cognitive Impairment';
+        } else if (result.interpretation.status.includes('Moderate') || result.interpretation.status.includes('Severe')) {
+            severity = 'Moderate to Severe Cognitive Impairment';
+        }
+
+        const regimen = MedicationDatabase.generateRegimen(result.score, result.maxScore, severity);
+
+        body.innerHTML = `
+            <div style="margin-bottom: var(--spacing-lg);">
+                <h2 style="color: var(--primary-color); margin-bottom: var(--spacing-lg);">Medication & Treatment Recommendations</h2>
+                <p style="font-size: var(--font-size-base); color: var(--gray-dark); margin: 0;">
+                    Based on your assessment results, here are evidence-based treatment options to discuss with your healthcare provider.
+                </p>
+            </div>
+
+            <div id="regimen-content">
+                ${formatMedicationRegimen(regimen)}
+            </div>
+
+            <div style="display: flex; gap: var(--spacing-md); margin-top: var(--spacing-xl);">
+                <button class="btn-primary" onclick="App.downloadRegimen('${result.id}')">📥 Download Report</button>
+                <button class="btn-secondary" onclick="document.getElementById('resultModal').classList.remove('active')">Close</button>
+            </div>
+        `;
+
+        modal.classList.add('active');
+    },
+
+    downloadRegimen(resultId) {
+        const result = this.state.results.find(r => r.id === resultId);
+        if (!result) return;
+
+        const percentScore = (result.score / result.maxScore) * 100;
+        let severity = 'Normal';
+
+        if (result.interpretation.status.includes('Mild')) {
+            severity = 'Mild Cognitive Impairment';
+        } else if (result.interpretation.status.includes('Moderate') || result.interpretation.status.includes('Severe')) {
+            severity = 'Moderate to Severe Cognitive Impairment';
+        }
+
+        const regimen = MedicationDatabase.generateRegimen(result.score, result.maxScore, severity);
+
+        let downloadText = `
+COGNITIVE ASSESSMENT REPORT & TREATMENT RECOMMENDATIONS
+========================================================
+
+Date: ${new Date().toLocaleDateString()}
+
+ASSESSMENT RESULTS
+------------------
+Test: ${result.testName}
+Score: ${result.score}/${result.maxScore}
+Assessment Date: ${result.date}
+Status: ${result.interpretation.status}
+
+Clinical Summary
+${result.interpretation.interpretation}
+${result.interpretation.details}
+
+SEVERITY LEVEL
+${severity}
+
+TREATMENT RECOMMENDATIONS
+--------------------------
+
+IMPORTANT DISCLAIMER:
+${MedicationDatabase.disclaimer}
+
+RECOMMENDED MEDICATIONS:
+`;
+
+        regimen.recommendations.forEach((group) => {
+            downloadText += `\n${group.category.toUpperCase()}\nPriority: ${group.priority || 'STANDARD'}\n${group.description}\n`;
+            group.suggested.forEach(med => {
+                downloadText += `
+  • ${med.name} (${med.brand || 'Generic'})
+    Dosage: ${med.dosage}
+    Benefits: ${med.benefits}
+    Onset: ${med.onset}
+    Side Effects: ${med.sideEffects}
+    Onset: ${med.onset}
+`;
+            });
+        });
+
+        downloadText += `\nLIFESTYLE RECOMMENDATIONS\n`;
+        regimen.lifestyle.forEach(item => {
+            downloadText += `  ✓ ${item}\n`;
+        });
+
+        downloadText += `\nFOLLOW-UP PLAN\n${regimen.followUp}\n`;
+
+        downloadText += `
+IMPORTANT NOTES
+- Consult with your physician before starting any medication
+- Individual patient factors must be considered in treatment decisions
+- Regular monitoring for efficacy and side effects is essential
+- Dosage adjustments may be needed based on tolerance and response
+
+---
+Generated from Cognitive Assessment Platform
+${window.location.href}
+        `;
+
+        const element = document.createElement('a');
+        element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(downloadText.trim()));
+        element.setAttribute('download', `cognitive-assessment-${result.id}.txt`);
+        element.style.display = 'none';
+        document.body.appendChild(element);
+        element.click();
+        document.body.removeChild(element);
     },
 
     // Results Management
