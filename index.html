@@ -3,150 +3,461 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cognitive Assessment Platform</title>
+    <title>Finance Manager Pro - Smart Investment Guidance</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="app">
+    <div class="container">
         <!-- Header -->
         <header class="header">
             <div class="header-content">
-                <h1>Cognitive Assessment Platform</h1>
-                <p class="tagline">Easy-to-use health assessment</p>
+                <h1 class="app-title">💰 Finance Manager Pro</h1>
+                <p class="app-subtitle">Smart Personal Finance & Investment Management</p>
             </div>
-            <div class="header-actions">
-                <button class="btn-secondary" id="toggleTheme">🌙 Dark Mode</button>
-                <button class="btn-secondary" id="userMenuBtn">👤 Menu</button>
-            </div>
+            <nav class="nav-buttons">
+                <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="nav-btn" data-tab="investments">Investments</button>
+                <button class="nav-btn" data-tab="mmf-advisor">MM Fund Advisor</button>
+                <button class="nav-btn" data-tab="budget">Budget</button>
+                <button class="nav-btn" data-tab="settings">Settings</button>
+            </nav>
         </header>
-
-        <!-- Main Navigation -->
-        <nav class="main-nav" id="mainNav">
-            <button class="nav-btn active" data-screen="home">Home</button>
-            <button class="nav-btn" data-screen="take-test">Take Test</button>
-            <button class="nav-btn" data-screen="results">My Results</button>
-            <button class="nav-btn" data-screen="provider">Provider Portal</button>
-        </nav>
 
         <!-- Main Content -->
         <main class="main-content">
-            <!-- Home Screen -->
-            <section id="home" class="screen active">
-                <div class="welcome-container">
-                    <h2>Welcome to Cognitive Assessment</h2>
-                    <p class="intro-text">This platform helps monitor cognitive health through simple, easy-to-understand assessments.</p>
-
-                    <div class="info-cards">
-                        <div class="info-card">
-                            <h3>📋 MMSE Test</h3>
-                            <p>Memory and thinking skills (10 minutes)</p>
-                        </div>
-                        <div class="info-card">
-                            <h3>⏱️ Mini-Cog Test</h3>
-                            <p>Quick assessment (3 minutes)</p>
-                        </div>
-                        <div class="info-card">
-                            <h3>🧠 SLUMS Test</h3>
-                            <p>Detailed cognitive evaluation (5 minutes)</p>
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <div class="dashboard-grid">
+                    <!-- Net Worth Card -->
+                    <div class="card card-large">
+                        <h2 class="card-title">Total Net Worth</h2>
+                        <div class="net-worth-display">
+                            <div class="amount" id="totalNetWorth">$0.00</div>
+                            <div class="change positive" id="netWorthChange">+$0.00 (0%)</div>
                         </div>
                     </div>
 
-                    <button class="btn-primary btn-lg" id="startTestBtn">Start Test</button>
-                </div>
-            </section>
+                    <!-- Asset Breakdown -->
+                    <div class="card">
+                        <h3 class="card-title">Asset Allocation</h3>
+                        <canvas id="assetChart" style="max-height: 200px;"></canvas>
+                    </div>
 
-            <!-- Take Test Screen -->
-            <section id="take-test" class="screen">
-                <div class="test-container">
-                    <div class="test-selector">
-                        <h2>Choose a Test</h2>
-                        <div class="test-options">
-                            <button class="test-option" data-test="mmse">
-                                <h3>MMSE Test</h3>
-                                <p>30 points</p>
-                                <p class="time">⏱️ 10 min</p>
-                            </button>
-                            <button class="test-option" data-test="minicog">
-                                <h3>Mini-Cog Test</h3>
-                                <p>3 points</p>
-                                <p class="time">⏱️ 3 min</p>
-                            </button>
-                            <button class="test-option" data-test="slums">
-                                <h3>SLUMS Test</h3>
-                                <p>11 points</p>
-                                <p class="time">⏱️ 5 min</p>
-                            </button>
+                    <!-- Quick Stats -->
+                    <div class="card">
+                        <h3 class="card-title">Quick Overview</h3>
+                        <div class="stats-list">
+                            <div class="stat-item">
+                                <span class="stat-label">Cash & Savings</span>
+                                <span class="stat-value" id="cashSavings">$0.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Stocks</span>
+                                <span class="stat-value" id="stocksValue">$0.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Money Market Funds</span>
+                                <span class="stat-value" id="mmfValue">$0.00</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Bonds</span>
+                                <span class="stat-value" id="bondsValue">$0.00</span>
+                            </div>
                         </div>
                     </div>
 
-                    <div id="testContent" style="display: none;"></div>
-                </div>
-            </section>
-
-            <!-- Results Screen -->
-            <section id="results" class="screen">
-                <div class="results-container">
-                    <h2>Your Results</h2>
-                    <div id="resultsList" class="results-list"></div>
-                    <div id="noResults" class="empty-state">
-                        <p>No results yet. <button class="btn-link" id="goToTestBtn">Take a test</button></p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Provider Portal -->
-            <section id="provider" class="screen">
-                <div class="provider-container">
-                    <h2>Provider Portal</h2>
-                    <div class="provider-tabs">
-                        <button class="tab-btn active" data-tab="patients">Manage Patients</button>
-                        <button class="tab-btn" data-tab="analytics">Analytics</button>
-                    </div>
-
-                    <div id="patients-tab" class="tab-content active">
-                        <div class="patient-management">
-                            <button class="btn-primary" id="addPatientBtn">+ Add Patient</button>
-                            <div id="patientsList" class="patients-grid"></div>
+                    <!-- Monthly Savings Goal -->
+                    <div class="card">
+                        <h3 class="card-title">Monthly Savings Goal</h3>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="savingsProgress"></div>
+                            </div>
+                            <p id="savingsText" class="progress-text">$0 / $2,000 (0%)</p>
                         </div>
                     </div>
 
-                    <div id="analytics-tab" class="tab-content">
-                        <div class="analytics-view">
-                            <h3>Cognitive Health Trends</h3>
-                            <div id="analyticsChart" class="chart-placeholder">
-                                <p>Chart will display here</p>
+                    <!-- Investment Performance -->
+                    <div class="card">
+                        <h3 class="card-title">Performance This Year</h3>
+                        <div class="performance-list">
+                            <div class="perf-item">
+                                <span>Returns</span>
+                                <span class="perf-value positive" id="yearReturns">+$0.00</span>
+                            </div>
+                            <div class="perf-item">
+                                <span>ROI</span>
+                                <span class="perf-value positive" id="yearROI">0%</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
+
+            <!-- Investments Tab -->
+            <section id="investments" class="tab-content">
+                <div class="section-header">
+                    <h2>My Investments</h2>
+                    <button class="btn btn-primary" id="addInvestmentBtn">+ Add Investment</button>
+                </div>
+
+                <div id="investmentsList" class="investments-grid">
+                    <!-- Investments will be added here dynamically -->
+                </div>
+
+                <!-- Add/Edit Investment Modal -->
+                <div id="investmentModal" class="modal hidden">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Add New Investment</h3>
+                            <button class="modal-close" id="closeInvestmentModal">&times;</button>
+                        </div>
+                        <form id="investmentForm" class="form">
+                            <div class="form-group">
+                                <label>Investment Name *</label>
+                                <input type="text" id="investName" placeholder="e.g., Apple Stock" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Type *</label>
+                                    <select id="investType" required>
+                                        <option value="">Select Type</option>
+                                        <option value="stock">Stock</option>
+                                        <option value="mmf">Money Market Fund</option>
+                                        <option value="bond">Bond</option>
+                                        <option value="etf">ETF</option>
+                                        <option value="mutual-fund">Mutual Fund</option>
+                                        <option value="crypto">Cryptocurrency</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Amount Invested *</label>
+                                    <input type="number" id="investAmount" placeholder="0.00" step="0.01" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Current Value *</label>
+                                    <input type="number" id="investCurrent" placeholder="0.00" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Purchase Date *</label>
+                                    <input type="date" id="investDate" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Notes</label>
+                                <textarea id="investNotes" placeholder="Any additional notes..."></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="cancelInvestmentBtn">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Save Investment</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Money Market Fund Advisor Tab -->
+            <section id="mmf-advisor" class="tab-content">
+                <div class="section-header">
+                    <h2>Money Market Fund Investment Guide</h2>
+                </div>
+
+                <!-- Risk Assessment -->
+                <div class="card card-large">
+                    <h3 class="card-title">📋 Quick Risk Assessment</h3>
+                    <p class="text-muted">Answer a few questions to get personalized MM fund recommendations.</p>
+
+                    <div id="assessmentQuiz" class="quiz-container">
+                        <div class="quiz-question">
+                            <p><strong>1. How much emergency fund do you have?</strong></p>
+                            <div class="options">
+                                <label class="radio-option">
+                                    <input type="radio" name="emergency" value="none">
+                                    <span>None or less than 1 month</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="emergency" value="low">
+                                    <span>1-3 months of expenses</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="emergency" value="medium">
+                                    <span>3-6 months of expenses</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="emergency" value="high">
+                                    <span>6+ months of expenses</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p><strong>2. When do you need this money?</strong></p>
+                            <div class="options">
+                                <label class="radio-option">
+                                    <input type="radio" name="timeline" value="immediate">
+                                    <span>Within 3 months (emergency funds)</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="timeline" value="short">
+                                    <span>3-12 months (short-term goals)</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="timeline" value="medium">
+                                    <span>1-3 years (medium-term goals)</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="timeline" value="long">
+                                    <span>3+ years (long-term growth)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p><strong>3. Your investment experience?</strong></p>
+                            <div class="options">
+                                <label class="radio-option">
+                                    <input type="radio" name="experience" value="beginner">
+                                    <span>Beginner - New to investing</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="experience" value="intermediate">
+                                    <span>Intermediate - Some investing experience</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="experience" value="advanced">
+                                    <span>Advanced - Experienced investor</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary btn-large" id="getRecommendationBtn">Get My Recommendations</button>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div id="recommendationsSection" class="hidden">
+                    <div class="card card-large">
+                        <h3 class="card-title">🎯 Recommended MM Fund Strategy</h3>
+                        <div id="recommendationContent"></div>
+                    </div>
+                </div>
+
+                <!-- MM Fund Education -->
+                <div class="card">
+                    <h3 class="card-title">💡 What are Money Market Funds?</h3>
+                    <p>Money Market Funds (MMFs) are low-risk investment funds that invest in short-term, high-quality debt instruments. They offer:</p>
+                    <ul class="feature-list">
+                        <li><strong>Low Risk:</strong> Investments in government securities and high-grade commercial paper</li>
+                        <li><strong>Liquidity:</strong> Quick access to your money (typically within 1-2 business days)</li>
+                        <li><strong>Stable Returns:</strong> Modest but consistent interest income</li>
+                        <li><strong>Higher Yields:</strong> Better than savings accounts but with minimal risk</li>
+                    </ul>
+                </div>
+
+                <!-- Popular MM Funds -->
+                <div class="card">
+                    <h3 class="card-title">Popular Money Market Funds</h3>
+                    <div class="funds-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fund Name</th>
+                                    <th>Expense Ratio</th>
+                                    <th>Typical Yield</th>
+                                    <th>Min Investment</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Vanguard Federal Money Market Fund</td>
+                                    <td>0.16%</td>
+                                    <td>5.0-5.3%</td>
+                                    <td>$3,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Fidelity Treasury Money Market Fund</td>
+                                    <td>0.42%</td>
+                                    <td>4.8-5.1%</td>
+                                    <td>$2,500</td>
+                                </tr>
+                                <tr>
+                                    <td>SPDR Portfolio S&P 500 Money Market ETF</td>
+                                    <td>0.05%</td>
+                                    <td>4.9-5.2%</td>
+                                    <td>$1 (via broker)</td>
+                                </tr>
+                                <tr>
+                                    <td>iShares Ultra Short-Term Treasury Bond ETF</td>
+                                    <td>0.05%</td>
+                                    <td>5.1-5.4%</td>
+                                    <td>$1 (via broker)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Investment Scenarios -->
+                <div class="card">
+                    <h3 class="card-title">📌 When to Use Money Market Funds</h3>
+                    <div class="scenarios">
+                        <div class="scenario">
+                            <h4>🏠 Emergency Fund</h4>
+                            <p>Park 3-6 months of living expenses in a tax-free money market fund for easy access.</p>
+                        </div>
+                        <div class="scenario">
+                            <h4>🎯 Short-term Goals</h4>
+                            <p>Save for a down payment, car, or vacation in 6-12 months without market risk.</p>
+                        </div>
+                        <div class="scenario">
+                            <h4>💼 Cash Reserve</h4>
+                            <p>Keep a portion in money market funds while waiting for investment opportunities.</p>
+                        </div>
+                        <div class="scenario">
+                            <h4>📊 Portfolio Stability</h4>
+                            <p>Balance aggressive investments with stable money market funds for overall portfolio health.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Budget Tab -->
+            <section id="budget" class="tab-content">
+                <div class="section-header">
+                    <h2>Monthly Budget</h2>
+                    <button class="btn btn-primary" id="addBudgetItemBtn">+ Add Item</button>
+                </div>
+
+                <div class="budget-grid">
+                    <!-- Budget Overview -->
+                    <div class="card">
+                        <h3 class="card-title">Budget Summary</h3>
+                        <div class="budget-summary">
+                            <div class="summary-item">
+                                <span>Total Income</span>
+                                <span class="amount" id="totalIncome">$0.00</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Total Expenses</span>
+                                <span class="amount negative" id="totalExpenses">$0.00</span>
+                            </div>
+                            <div class="summary-item highlight">
+                                <span>Remaining/Savings</span>
+                                <span class="amount" id="remainingBudget">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Budget Breakdown -->
+                    <div class="card">
+                        <h3 class="card-title">Expense Categories</h3>
+                        <div id="budgetList" class="budget-list">
+                            <!-- Budget items will be added here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget Modal -->
+                <div id="budgetModal" class="modal hidden">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Add Budget Item</h3>
+                            <button class="modal-close" id="closeBudgetModal">&times;</button>
+                        </div>
+                        <form id="budgetForm" class="form">
+                            <div class="form-group">
+                                <label>Category *</label>
+                                <select id="budgetCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="income">Income</option>
+                                    <option value="housing">Housing</option>
+                                    <option value="food">Food & Groceries</option>
+                                    <option value="utilities">Utilities</option>
+                                    <option value="transport">Transportation</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="entertainment">Entertainment</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Amount *</label>
+                                <input type="number" id="budgetAmount" placeholder="0.00" step="0.01" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Description</label>
+                                <input type="text" id="budgetDescription" placeholder="e.g., Rent, Groceries...">
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="cancelBudgetBtn">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Add Item</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Tab -->
+            <section id="settings" class="tab-content">
+                <div class="section-header">
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- Data Management -->
+                    <div class="card">
+                        <h3 class="card-title">Data Management</h3>
+                        <div class="settings-options">
+                            <button class="btn btn-secondary btn-block" id="exportDataBtn">📥 Export Data (JSON)</button>
+                            <button class="btn btn-secondary btn-block" id="importDataBtn">📤 Import Data (JSON)</button>
+                            <button class="btn btn-danger btn-block" id="clearDataBtn">🗑️ Clear All Data</button>
+                        </div>
+                    </div>
+
+                    <!-- App Settings -->
+                    <div class="card">
+                        <h3 class="card-title">Display Settings</h3>
+                        <div class="settings-options">
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="darkModeToggle">
+                                    <span>Dark Mode</span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>Currency</label>
+                                <select id="currencySelect">
+                                    <option value="USD">US Dollar ($)</option>
+                                    <option value="EUR">Euro (€)</option>
+                                    <option value="GBP">British Pound (£)</option>
+                                    <option value="CAD">Canadian Dollar (C$)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- About -->
+                    <div class="card">
+                        <h3 class="card-title">About</h3>
+                        <p>Finance Manager Pro v1.0</p>
+                        <p class="text-muted">A user-friendly personal finance management tool with expert investment guidance.</p>
+                    </div>
+                </div>
+            </section>
         </main>
-
-        <!-- Modals -->
-        <div id="testModal" class="modal">
-            <div class="modal-content modal-lg">
-                <button class="modal-close">&times;</button>
-                <div id="testModalBody"></div>
-            </div>
-        </div>
-
-        <div id="resultModal" class="modal">
-            <div class="modal-content modal-md">
-                <button class="modal-close">&times;</button>
-                <div id="resultModalBody"></div>
-            </div>
-        </div>
-
-        <div id="userMenu" class="dropdown-menu">
-            <button class="menu-item" id="loginBtn">Login as Provider</button>
-            <button class="menu-item" id="logoutBtn" style="display: none;">Logout</button>
-            <button class="menu-item" id="clearDataBtn">Clear All Data</button>
-            <button class="menu-item" id="exportDataBtn">Export Results</button>
-        </div>
     </div>
 
-    <script src="tests.js"></script>
-    <script src="medications.js"></script>
+    <!-- Hidden file input for import -->
+    <input type="file" id="fileInput" accept=".json" style="display: none;">
+
     <script src="app.js"></script>
 </body>
 </html>
