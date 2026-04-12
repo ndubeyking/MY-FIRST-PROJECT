@@ -190,10 +190,9 @@ function dismissError() {
 }
 
 /* ── Toolbar actions ────────────────────────────────────────────── */
-function copyReport() {
+function copyReport(btn) {
   const text = rawMarkdown || reportBody.innerText;
   navigator.clipboard.writeText(text).then(() => {
-    const btn = event.currentTarget;
     const orig = btn.textContent;
     btn.textContent = '✓ Copied!';
     setTimeout(() => (btn.textContent = orig), 2000);
