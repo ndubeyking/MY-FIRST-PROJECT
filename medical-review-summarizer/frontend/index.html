@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Review Summarizer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">🏥</div>
+      <div>
+        <h1>Medical Review Summarizer</h1>
+        <p>Upload your medical recommendations and get a clear, plain-English report backed by the latest research</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <form id="mainForm" novalidate>
+
+      <!-- Step 1 -->
+      <div class="card" id="step1">
+        <div class="step-badge">Step 1</div>
+        <h2>What condition are you reviewing?</h2>
+        <p class="hint">Enter the disease or medical condition exactly as your doctor named it.</p>
+        <input
+          type="text"
+          id="disease"
+          name="disease"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="e.g. Type 2 Diabetes, Hypertension, Rheumatoid Arthritis, Asthma…"
+          required
+        >
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card" id="step2">
+        <div class="step-badge">Step 2</div>
+        <h2>Add your medical recommendations</h2>
+        <p class="hint">
+          Paste text from doctor's notes, lab reports, discharge summaries, or treatment plans —
+          <em>or</em> upload a document. You can use both.
+        </p>
+
+        <div class="input-grid">
+          <!-- Text area -->
+          <div class="input-col">
+            <label for="recommendations">Type or paste text:</label>
+            <textarea
+              id="recommendations"
+              name="recommendations"
+              placeholder="Paste your medical notes here…&#10;&#10;Example:&#10;• Take Metformin 500 mg twice daily with meals&#10;• Target HbA1c below 7%&#10;• Monitor fasting blood glucose daily&#10;• 30 minutes of moderate exercise 5×/week&#10;• Follow-up in 3 months with lipid panel"
+            ></textarea>
+          </div>
+
+          <!-- File upload -->
+          <div class="input-col">
+            <label>Or upload a document:</label>
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload file">
+              <input type="file" id="fileInput" name="file" accept=".pdf,.txt,.docx" tabindex="-1">
+              <div class="dz-inner">
+                <div class="dz-icon">📎</div>
+                <p><strong>Click to browse</strong> or drag &amp; drop</p>
+                <p class="dz-types">PDF · TXT · DOCX</p>
+                <p id="fileLabel" class="dz-file"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generate -->
+      <div class="center-row">
+        <button type="submit" id="generateBtn" class="generate-btn">
+          <span class="btn-icon">🔬</span>
+          <span id="btnLabel">Generate My Report</span>
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Status bar -->
+    <div id="statusBar" class="status-bar hidden">
+      <div class="spinner"></div>
+      <span id="statusMsg">Starting analysis…</span>
+    </div>
+
+    <!-- Error -->
+    <div id="errorCard" class="card error-card hidden">
+      <strong>⚠️ Error</strong>
+      <p id="errorMsg"></p>
+      <button onclick="dismissError()" class="dismiss-btn">Dismiss</button>
+    </div>
+
+    <!-- Report -->
+    <div id="reportCard" class="card report-card hidden">
+      <div class="report-toolbar">
+        <h2>📋 Your Medical Summary Report</h2>
+        <div class="toolbar-actions">
+          <button class="tool-btn" onclick="copyReport()">📋 Copy</button>
+          <button class="tool-btn" onclick="downloadReport()">⬇️ Download</button>
+          <button class="tool-btn" onclick="printReport()">🖨️ Print</button>
+        </div>
+      </div>
+      <div id="reportBody" class="report-body"></div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>⚕️ This tool uses AI to help you understand medical information. It is for educational purposes only and does not replace your doctor's advice. Always follow your healthcare provider's specific instructions.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
